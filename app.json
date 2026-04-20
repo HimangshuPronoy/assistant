@@ -1,28 +1,47 @@
 {
   "expo": {
-    "name": "assistant-app",
-    "slug": "assistant-app",
+    "name": "Wellness",
+    "slug": "wellness-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "assistantapp",
-    "userInterfaceStyle": "automatic",
+    "scheme": "wellnessapp",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0A0A0F"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wellness.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take workout selfies for verification",
+        "NSPhotoLibraryUsageDescription": "Upload challenge proof photos",
+        "NSLocationWhenInUseUsageDescription": "Show weather in your morning briefing",
+        "NSCalendarsUsageDescription": "Preview your first meeting of the day",
+        "NSMotionUsageDescription": "Track your activity and steps",
+        "NSMicrophoneUsageDescription": "Listen to your mood and news preferences",
+        "NSSpeechRecognitionUsageDescription": "Convert your voice to commands for the assistant"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0A0A0F"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "package": "com.wellness.app",
+      "permissions": [
+        "CAMERA",
+        "READ_CALENDAR",
+        "ACCESS_FINE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "SCHEDULE_EXACT_ALARM",
+        "RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -30,10 +49,30 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-notifications",
+      "expo-camera",
+      "expo-location",
+      "expo-calendar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Upload photos for challenge proofs",
+          "cameraPermission": "Take workout selfies"
+        }
+      ],
+      "expo-secure-store",
+      "expo-font",
+      "expo-sharing",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "YOUR_EAS_PROJECT_ID"
+      }
     }
   }
 }
